@@ -28,6 +28,11 @@ import {
   Volume2,
   RefreshCw,
   Zap,
+  Droplets,
+  Lock,
+  Server,
+  Trophy,
+  Github,
 } from "lucide-react";
 
 interface ProjectsSectionProps {
@@ -46,6 +51,7 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
   const [veelsPlaying, setVeelsPlaying] = useState(false);
   const [savekitWriting, setSavekitWriting] = useState(false);
   const [invoicelyTaxType, setInvoicelyTaxType] = useState<"gst" | "vat">("gst");
+  const [jalproofTab, setJalproofTab] = useState<"vault" | "receipt">("vault");
 
   const filteredProjects = PERSONAL_DATA.featuredProjects.filter((p) => {
     const matchesFilter = activeFilter === "all" || p.type === activeFilter;
@@ -225,17 +231,15 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
             <div className="flex items-center gap-1 rounded-md border border-ink/20 bg-white p-0.5 text-[9px]">
               <button
                 onClick={() => setVisualibleMode("reader")}
-                className={`rounded px-1.5 py-0.5 font-bold transition ${
-                  visualibleMode === "reader" ? "bg-ink text-paper" : "text-ink/60"
-                }`}
+                className={`rounded px-1.5 py-0.5 font-bold transition ${visualibleMode === "reader" ? "bg-ink text-paper" : "text-ink/60"
+                  }`}
               >
                 Reader
               </button>
               <button
                 onClick={() => setVisualibleMode("ai")}
-                className={`rounded px-1.5 py-0.5 font-bold transition ${
-                  visualibleMode === "ai" ? "bg-ink text-paper" : "text-ink/60"
-                }`}
+                className={`rounded px-1.5 py-0.5 font-bold transition ${visualibleMode === "ai" ? "bg-ink text-paper" : "text-ink/60"
+                  }`}
               >
                 AI Context
               </button>
@@ -301,9 +305,8 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
             {/* Scrubber progress */}
             <div className="mt-1.5 h-1.5 w-full rounded-full bg-ink/10 overflow-hidden">
               <div
-                className={`h-full bg-indigo transition-all duration-500 ${
-                  veelsPlaying ? "w-3/4 animate-pulse" : "w-1/4"
-                }`}
+                className={`h-full bg-indigo transition-all duration-500 ${veelsPlaying ? "w-3/4 animate-pulse" : "w-1/4"
+                  }`}
               />
             </div>
             <div className="mt-1.5 flex items-center justify-between text-[9px] text-ink/60">
@@ -375,17 +378,15 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
           <div className="flex items-center gap-1 rounded-md border border-ink/20 bg-white p-0.5 text-[9px]">
             <button
               onClick={() => setInvoicelyTaxType("gst")}
-              className={`rounded px-1.5 py-0.5 font-bold transition ${
-                invoicelyTaxType === "gst" ? "bg-ink text-paper" : "text-ink/60"
-              }`}
+              className={`rounded px-1.5 py-0.5 font-bold transition ${invoicelyTaxType === "gst" ? "bg-ink text-paper" : "text-ink/60"
+                }`}
             >
               GST (18%)
             </button>
             <button
               onClick={() => setInvoicelyTaxType("vat")}
-              className={`rounded px-1.5 py-0.5 font-bold transition ${
-                invoicelyTaxType === "vat" ? "bg-ink text-paper" : "text-ink/60"
-              }`}
+              className={`rounded px-1.5 py-0.5 font-bold transition ${invoicelyTaxType === "vat" ? "bg-ink text-paper" : "text-ink/60"
+                }`}
             >
               VAT (20%)
             </button>
@@ -444,11 +445,10 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
               <button
                 key={tab.id}
                 onClick={() => setActiveFilter(tab.id as typeof activeFilter)}
-                className={`btn-press rounded-full border-2 border-ink px-4 py-1.5 font-mono text-xs font-bold transition shadow-brutal-sm ${
-                  activeFilter === tab.id
+                className={`btn-press rounded-full border-2 border-ink px-4 py-1.5 font-mono text-xs font-bold transition shadow-brutal-sm ${activeFilter === tab.id
                     ? "bg-ink text-paper"
                     : "bg-white text-ink hover:bg-clay-sky"
-                }`}
+                  }`}
               >
                 {tab.label} ({tab.count})
               </button>
@@ -571,7 +571,247 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
         </AnimatePresence>
       </motion.div>
 
-      {/* 2. Independent / Solo Developed Apps Subsection */}
+      {/* 2. Featured Civic Tech & AI Project — JalProof Indore */}
+      <div className="mt-16">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t-2 border-dashed border-ink/20 pt-12">
+            <div>
+              <span className="rounded-full border-2 border-ink bg-clay-sky px-3 py-1 font-mono text-xs font-bold shadow-brutal-sm text-ink inline-flex items-center gap-1.5">
+                <Droplets className="h-3.5 w-3.5 text-indigo" /> Featured Project &amp; Achievement
+              </span>
+              <h3 className="mt-3 font-display text-2xl font-bold sm:text-3xl text-ink">
+                JalProof Indore — AI-Verified Civic Water Conservation Platform
+              </h3>
+              <p className="mt-1 font-mono text-xs text-ink/70">
+                // zero-upload privacy-first architecture • built for Indore&apos;s dry season
+              </p>
+            </div>
+            <p className="font-mono text-xs text-indigo font-bold whitespace-nowrap">
+              Civic Tech • Gemini Vision
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <article className="clay-brutal mt-8 rounded-clay bg-white p-5 sm:p-8">
+            {/* Top Meta Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-ink/15 pb-4">
+              <span className="font-mono text-[10px] sm:text-xs font-bold text-ink/60 uppercase tracking-wider">
+                Cross-Platform App &amp; AI Backend • Indore, MP
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-ink bg-clay-mint px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink whitespace-nowrap">
+                  Zero-Upload Privacy
+                </span>
+                <span className="rounded-full border border-ink bg-accent px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink whitespace-nowrap">
+                  Google Gemini Vision
+                </span>
+              </div>
+            </div>
+
+            {/* Problem Statement + Interactive Playground */}
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <span className="inline-block rounded-md border border-ink/20 bg-clay-peach/60 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink">
+                  Why I Built This — The Problem in Indore
+                </span>
+                <p className="mt-3 text-sm sm:text-base text-ink/85 leading-relaxed font-sans">
+                  During this dry season, Indore is facing acute water scarcity (&ldquo;pani kam hai&rdquo;) across residential wards, making household water conservation critical. Traditional civic apps fail because users hesitate to upload private home videos to cloud servers, and cloud video storage + bandwidth costs make free civic apps unsustainable.
+                </p>
+                <p className="mt-3 text-xs sm:text-sm text-ink/80 leading-relaxed font-sans">
+                  I engineered a <strong className="text-ink">Zero-Upload Architecture</strong> where raw 10-second proof videos <strong className="text-ink">never leave the user&apos;s device</strong>—combining on-device video storage, in-memory keyframe extraction, and server-side AI + anti-cheat verification.
+                </p>
+              </div>
+
+              {/* Interactive JalProof Pipeline & Impact Receipt Mockup */}
+              <div className="lg:col-span-5">
+                <div className="rounded-xl border-2 border-ink bg-clay-sky/40 p-3.5 shadow-clay font-mono text-[11px]">
+                  <div className="flex items-center justify-between border-b border-ink/15 pb-2">
+                    <span className="flex items-center gap-1.5 font-bold text-ink">
+                      <Droplets className="h-3.5 w-3.5 text-indigo" />
+                      JalProof Engine
+                    </span>
+                    <div className="flex items-center gap-1 rounded-md border border-ink/20 bg-white p-0.5 text-[9px]">
+                      <button
+                        onClick={() => setJalproofTab("vault")}
+                        className={`rounded px-1.5 py-0.5 font-bold transition ${jalproofTab === "vault" ? "bg-ink text-paper" : "text-ink/60"
+                          }`}
+                      >
+                        Zero-Upload
+                      </button>
+                      <button
+                        onClick={() => setJalproofTab("receipt")}
+                        className={`rounded px-1.5 py-0.5 font-bold transition ${jalproofTab === "receipt" ? "bg-ink text-paper" : "text-ink/60"
+                          }`}
+                      >
+                        Impact Receipt
+                      </button>
+                    </div>
+                  </div>
+
+                  {jalproofTab === "vault" ? (
+                    <div className="mt-2.5 space-y-2">
+                      <div className="grid grid-cols-2 gap-2 text-[10px]">
+                        <div className="rounded-lg border border-ink/20 bg-white/90 p-2">
+                          <p className="text-ink/60">Raw Video Uploaded</p>
+                          <p className="font-display text-sm font-bold text-ink">0 Bytes</p>
+                        </div>
+                        <div className="rounded-lg border border-ink/20 bg-white/90 p-2">
+                          <p className="text-ink/60">AI Payload</p>
+                          <p className="font-display text-sm font-bold text-ink">2× 256px JPG</p>
+                        </div>
+                      </div>
+                      <div className="rounded-lg border border-green-600 bg-green-50 px-2.5 py-1.5 text-[9px] font-bold text-green-800 flex items-center justify-between">
+                        <span>✓ SHA-256 + Gemini Vision Verified</span>
+                        <span>4/day IST Cap</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="mt-2.5 rounded-lg border border-ink/20 bg-white/90 p-2.5 animate-pop">
+                      <div className="flex items-center justify-between text-[9px] font-bold text-indigo">
+                        <span>JalProof Civic Impact Receipt</span>
+                        <span className="rounded bg-accent px-1.5 py-0.5 text-ink">7-Day Streak</span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-[10px]">
+                        <span className="text-ink/70">RO Reject + Greywater Reuse</span>
+                        <span className="font-bold text-ink">140 L Saved</span>
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between border-t border-ink/10 pt-1.5 text-[10px]">
+                        <span className="text-ink/60">Est. Tanker Savings (₹0.90/L)</span>
+                        <span className="font-display text-xs font-bold text-indigo">₹126.00</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Solution & Architecture 4-Pillar Grid */}
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                  <Lock className="h-4 w-4 text-indigo flex-shrink-0" />
+                  100% Local Video Vault
+                </div>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Videos are recorded live (gallery uploads blocked) and stored exclusively on-device (<code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">expo-file-system</code> + <code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">expo-sqlite</code> on Android/iOS; <code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">IndexedDB</code> Blobs on Web), with an auto-cleanup toggle that purges heavy video files after verification while keeping lightweight receipts.
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                  <Sparkles className="h-4 w-4 text-indigo flex-shrink-0" />
+                  In-Memory AI Verification
+                </div>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Extracts only <strong>2 compressed JPEG keyframes (256px)</strong> in memory and sends them with a <strong>SHA-256 file fingerprint</strong> to the backend, where <strong>Google Gemini Vision</strong> verifies genuine Indian household water-saving actions (RO reject water reuse, bucket bath, wet-cloth vehicle wash, tap/leak fix, greywater reuse) and estimates litres saved.
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                  <Server className="h-4 w-4 text-indigo flex-shrink-0" />
+                  Anti-Cheat &amp; IST Streak Engine
+                </div>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Backend enforces atomic SQLite transactions, duplicate SHA-256 hash rejection (<code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">409</code>), a 4/day IST rate cap (<code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">429</code>), a 10-minute cooldown, server-side score bounds, and 7-day streak milestones.
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <div className="flex items-center gap-2 font-display text-sm font-bold text-ink">
+                  <Trophy className="h-4 w-4 text-indigo flex-shrink-0" />
+                  Indore Civic Leaderboard &amp; Impact Card
+                </div>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Features a live Indore activity ticker, All-Indore rankings, My-Ward rankings, a Ward-vs-Ward Battle, and a downloadable/shareable <strong>JalProof Civic Impact Receipt</strong> showing litres saved and estimated tanker savings (₹0.90/L).
+                </p>
+              </div>
+            </div>
+
+            {/* Tech Stack */}
+            <div className="mt-6 space-y-2.5 border-t border-ink/10 pt-4">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[10px] font-bold uppercase text-ink/60 mr-1">Frontend:</span>
+                {[
+                  "React Native (Expo SDK 54+)",
+                  "Expo Router",
+                  "TypeScript",
+                  "expo-camera",
+                  "expo-sqlite",
+                  "IndexedDB",
+                  "WebRTC/MediaRecorder",
+                  "lucide-react-native",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-ink/20 bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[10px] font-bold uppercase text-ink/60 mr-1">Backend:</span>
+                {[
+                  "Node.js",
+                  "Express",
+                  "TypeScript",
+                  "SQLite (better-sqlite3)",
+                  "JWT Auth",
+                  "Multer",
+                  "@google/genai (Gemini Vision)",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-ink/20 bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink/80"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[10px] font-bold uppercase text-ink/60 mr-1">Deployment:</span>
+                <span className="rounded-full border border-ink/20 bg-clay-sky/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink">
+                  Frontend on Vercel
+                </span>
+                <span className="rounded-full border border-ink/20 bg-clay-mint/50 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink">
+                  Backend on Render
+                </span>
+              </div>
+            </div>
+
+            {/* Action Links */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t-2 border-dashed border-ink/15 pt-4">
+              <a
+                href="https://github.com/Bhagwat018/jalproof-indore"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-4 py-1.5 font-mono text-[11px] font-bold text-ink shadow-brutal-sm transition hover:bg-ink hover:text-paper"
+              >
+                <Github className="h-3.5 w-3.5" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+
+              <a
+                href="https://jalproof-indore.onrender.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-4 py-1.5 font-mono text-[11px] font-bold text-ink shadow-brutal-sm transition hover:bg-ink hover:text-paper"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span>Live API</span>
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+            </div>
+          </article>
+        </Reveal>
+      </div>
+
+      {/* 3. Independent / Solo Developed Apps Subsection */}
       <div className="mt-16">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t-2 border-dashed border-ink/20 pt-12">
@@ -661,7 +901,7 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
         </div>
       </div>
 
-      {/* 3. NPM Packages Section */}
+      {/* 4. NPM Packages Section */}
       <div className="mt-16">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t-2 border-dashed border-ink/20 pt-12">
