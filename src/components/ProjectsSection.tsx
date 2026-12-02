@@ -33,6 +33,7 @@ import {
   Server,
   Trophy,
   Github,
+  FileText,
 } from "lucide-react";
 
 interface ProjectsSectionProps {
@@ -52,6 +53,7 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
   const [savekitWriting, setSavekitWriting] = useState(false);
   const [invoicelyTaxType, setInvoicelyTaxType] = useState<"gst" | "vat">("gst");
   const [jalproofTab, setJalproofTab] = useState<"vault" | "receipt">("vault");
+  const [resumebloomExported, setResumebloomExported] = useState(false);
 
   const filteredProjects = PERSONAL_DATA.featuredProjects.filter((p) => {
     const matchesFilter = activeFilter === "all" || p.type === activeFilter;
@@ -361,6 +363,52 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
           {savekitWriting && (
             <div className="mt-2 rounded border border-green-600 bg-green-50 px-2 py-1 text-[9px] font-bold text-green-800 animate-pop">
               ✓ Encrypted blob saved to SQLite sandbox (0.3ms)
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    if (project.id === "resumebloom") {
+      const handleExportPdf = () => {
+        setResumebloomExported(true);
+        setTimeout(() => setResumebloomExported(false), 2200);
+      };
+
+      return (
+        <div className="rounded-xl border-2 border-ink bg-clay-sky/40 p-3 shadow-clay font-mono text-[11px]">
+          <div className="flex items-center justify-between border-b border-ink/15 pb-2">
+            <span className="flex items-center gap-1.5 font-bold text-ink">
+              <FileText className="h-3.5 w-3.5 text-indigo" />
+              ATS Resume Studio
+            </span>
+            <button
+              onClick={handleExportPdf}
+              className="btn-press flex items-center gap-1 rounded-full border border-ink bg-white px-2 py-0.5 text-[9px] font-bold text-ink hover:bg-clay-sky transition"
+            >
+              {resumebloomExported ? (
+                <>
+                  <Check className="h-2.5 w-2.5 text-green-600 stroke-[3]" />
+                  <span>Exported!</span>
+                </>
+              ) : (
+                <span>Export PDF</span>
+              )}
+            </button>
+          </div>
+          <div className="mt-2.5 grid grid-cols-2 gap-2 text-[10px]">
+            <div className="rounded-lg border border-ink/20 bg-white/90 p-2">
+              <p className="text-ink/60">Templates</p>
+              <p className="font-display text-sm font-bold text-ink">22+ ATS</p>
+            </div>
+            <div className="rounded-lg border border-ink/20 bg-white/90 p-2">
+              <p className="text-ink/60">Privacy</p>
+              <p className="font-display text-sm font-bold text-ink">100% Local</p>
+            </div>
+          </div>
+          {resumebloomExported && (
+            <div className="mt-2 rounded border border-green-600 bg-green-50 px-2 py-1 text-[9px] font-bold text-green-800 animate-pop">
+              ✓ Watermark-free A4 vector PDF ready to share
             </div>
           )}
         </div>
@@ -831,7 +879,7 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
         </Reveal>
 
         {/* Independent Projects Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredIndependentProjects.map((project, idx) => (
             <Reveal key={idx} delay={idx * 80}>
               <article className="clay-brutal group flex h-full flex-col justify-between rounded-clay bg-white p-5 sm:p-6 transition-all hover:-translate-y-1">

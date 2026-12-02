@@ -397,6 +397,31 @@ export const PERSONAL_DATA = {
         },
       ],
     },
+    {
+      id: "resumebloom",
+      title: "ResumeBloom",
+      subtitle: "Offline-First ATS Resume & CV Maker",
+      category: "Independent App • Solo Developed",
+      type: "apps",
+      badge: "22+ ATS Templates",
+      description:
+        "Independently created offline-first resume and CV builder featuring 22+ ATS-friendly templates across 12+ industries, instant real-time preview, multi-resume management, 100% on-device privacy with zero cloud uploads, and watermark-free A4 vector PDF export.",
+      tags: ["React Native", "TypeScript", "Offline-First", "ATS Templates", "PDF Export"],
+      preview: {
+        accentColor: "bg-clay-sky",
+        label: "ATS Resume & PDF Engine",
+        sublabel: "22+ Industry Templates • 100% Private",
+        stat: "A4 PDF",
+        metricLabel: "Watermark-Free Export",
+      },
+      links: [
+        {
+          label: "Google Play",
+          url: "https://play.google.com/store/apps/details?id=com.resumebloom.app&pcampaignid=web_share",
+          type: "play-store",
+        },
+      ],
+    },
   ] as Project[],
 
   npmPackages: [
