@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { PERSONAL_DATA } from "@/lib/data";
@@ -21,7 +21,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://gopalbhagwat.vercel.app");
+
+export const viewport: Viewport = {
+  themeColor: "#15131c",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${PERSONAL_DATA.profile.name} | ${PERSONAL_DATA.profile.title}`,
   description: PERSONAL_DATA.profile.shortSummary,
   keywords: [
