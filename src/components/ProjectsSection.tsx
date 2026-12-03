@@ -54,6 +54,7 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
   const [invoicelyTaxType, setInvoicelyTaxType] = useState<"gst" | "vat">("gst");
   const [jalproofTab, setJalproofTab] = useState<"vault" | "receipt">("vault");
   const [resumebloomExported, setResumebloomExported] = useState(false);
+  const [voxsubMode, setVoxsubMode] = useState<"hinglish" | "hindi" | "dual">("hinglish");
 
   const filteredProjects = PERSONAL_DATA.featuredProjects.filter((p) => {
     const matchesFilter = activeFilter === "all" || p.type === activeFilter;
@@ -119,6 +120,8 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
         return <Globe className="h-3.5 w-3.5" />;
       case "npm":
         return <Package className="h-3.5 w-3.5" />;
+      case "github":
+        return <Github className="h-3.5 w-3.5" />;
       default:
         return <ExternalLink className="h-3.5 w-3.5" />;
     }
@@ -619,7 +622,200 @@ export function ProjectsSection({ onCopyText }: ProjectsSectionProps) {
         </AnimatePresence>
       </motion.div>
 
-      {/* 2. Featured Civic Tech & AI Project — JalProof Indore */}
+      {/* 2. Featured AI / WebGPU Project — VoxSub */}
+      <div className="mt-16">
+        <Reveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t-2 border-dashed border-ink/20 pt-12">
+            <div>
+              <span className="rounded-full border-2 border-ink bg-clay-pink px-3 py-1 font-mono text-xs font-bold shadow-brutal-sm text-ink inline-flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-indigo" /> Featured AI &amp; WebGPU Project
+              </span>
+              <h3 className="mt-3 font-display text-2xl font-bold sm:text-3xl text-ink">
+                VoxSub — Client-Side AI Video Subtitle &amp; Hindi/Hinglish Studio
+              </h3>
+              <p className="mt-1 font-mono text-xs text-ink/70">
+                // 100% browser-based Whisper + NLLB-200 • zero video uploads
+              </p>
+            </div>
+            <p className="font-mono text-xs text-indigo font-bold whitespace-nowrap">
+              AI / WebGPU / Frontend Engineering
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <article className="clay-brutal mt-8 rounded-clay bg-white p-5 sm:p-8">
+            {/* Top Meta Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-ink/15 pb-4">
+              <span className="font-mono text-[10px] sm:text-xs font-bold text-ink/60 uppercase tracking-wider">
+                AI / WebGPU / Frontend Engineering
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full border border-ink bg-accent px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink whitespace-nowrap">
+                  100% Browser-Based
+                </span>
+                <span className="rounded-full border border-ink bg-clay-pink px-2.5 py-0.5 font-mono text-[10px] font-bold text-ink whitespace-nowrap">
+                  $0 Server Cost
+                </span>
+              </div>
+            </div>
+
+            {/* Title, Summary & Interactive WebGPU Subtitle Mockup */}
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="text-sm sm:text-base text-ink/85 leading-relaxed font-sans">
+                  A 100% browser-based, zero-backend AI video player that transcribes English/Japanese speech and translates it into live Hinglish (Roman), Hindi, or Dual subtitles using WebGPU &amp; WebAssembly — with zero video uploads and $0 server cost.
+                </p>
+              </div>
+
+              {/* Interactive VoxSub Cinema Subtitle Preview */}
+              <div className="lg:col-span-5">
+                <div className="rounded-xl border-2 border-ink bg-clay-pink/30 p-3.5 shadow-clay font-mono text-[11px]">
+                  <div className="flex items-center justify-between border-b border-ink/15 pb-2">
+                    <span className="flex items-center gap-1.5 font-bold text-ink">
+                      <Sparkles className="h-3.5 w-3.5 text-indigo" />
+                      VoxSub Live Studio
+                    </span>
+                    <div className="flex items-center gap-1 rounded-md border border-ink/20 bg-white p-0.5 text-[9px]">
+                      {(["hinglish", "hindi", "dual"] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          onClick={() => setVoxsubMode(mode)}
+                          className={`rounded px-1.5 py-0.5 font-bold capitalize transition ${
+                            voxsubMode === mode ? "bg-ink text-paper" : "text-ink/60"
+                          }`}
+                        >
+                          {mode}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5 rounded-lg border border-ink/20 bg-ink p-2.5 text-paper">
+                    <div className="flex items-center justify-between text-[9px] text-paper/60">
+                      <span>00:25 Chunk • Whisper + NLLB-200</span>
+                      <span className="text-accent font-bold">WebGPU</span>
+                    </div>
+                    <p className="mt-2 text-center font-sans text-xs font-semibold leading-snug text-accent">
+                      {voxsubMode === "hinglish" &&
+                        "Browser ke andar hi AI speech-to-Hinglish chal raha hai — zero upload!"}
+                      {voxsubMode === "hindi" &&
+                        "ब्राउज़र के अंदर ही AI सबटाइटल और अनुवाद चल रहा है — ज़ीरो अपलोड!"}
+                      {voxsubMode === "dual" &&
+                        "In-browser AI subtitles with zero uploads / बिना अपलोड के लाइव सबटाइटल"}
+                    </p>
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between text-[9px] font-bold text-ink/70">
+                    <span>16 kHz Mono Web Audio</span>
+                    <span>Export: .SRT / .VTT</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Detailed Highlights */}
+            <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <p className="font-display text-sm font-bold text-ink">
+                  Privacy-First Zero-Server Architecture
+                </p>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Runs Whisper (Tiny / Base / Small / Large v3 Turbo) and NLLB-200 translation completely inside a dedicated browser Web Worker via <code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">@huggingface/transformers</code> (WebGPU with automatic WASM fallback).
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <p className="font-display text-sm font-bold text-ink">
+                  Progressive 25s Chunk Streaming
+                </p>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Extracts and normalizes 16 kHz mono audio in-browser via Web Audio API, skips silence, and merges broken speech fragments into full sentences before translation so subtitles stream live while watching.
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <p className="font-display text-sm font-bold text-ink">
+                  Custom Devanagari-to-Hinglish Engine
+                </p>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Deterministic transliterator that converts Hindi output into clean, readable Roman Hinglish while preserving English/tech acronyms.
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4 sm:col-span-1 lg:col-span-2">
+                <p className="font-display text-sm font-bold text-ink">
+                  Pro Cinema Player &amp; Fullscreen Subtitles
+                </p>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Custom player container supporting true fullscreen styled captions, Picture-in-Picture WebVTT tracks, keyboard shortcuts (Space, F, C, M, Arrow keys), subtitle sync offset (±0.2s), and optional browser Hindi voice-over.
+                </p>
+              </div>
+
+              <div className="rounded-xl border-2 border-ink/15 bg-paper p-4">
+                <p className="font-display text-sm font-bold text-ink">
+                  Live Focus &amp; Export
+                </p>
+                <p className="mt-1.5 text-xs text-ink/80 leading-relaxed font-sans">
+                  Single-sentence &ldquo;Live Focus&rdquo; view alongside a searchable/editable Transcript drawer with 1-click <code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">.SRT</code> and <code className="font-mono text-[11px] bg-white px-1 rounded border border-ink/10">.VTT</code> export.
+                </p>
+              </div>
+            </div>
+
+            {/* Tech Stack Tags */}
+            <div className="mt-6 flex flex-wrap gap-1.5 border-t border-ink/10 pt-4">
+              {[
+                "React",
+                "TypeScript",
+                "Vite",
+                "WebGPU",
+                "WebAssembly",
+                "Transformers.js",
+                "Whisper",
+                "NLLB-200",
+                "Web Workers",
+                "Web Audio API",
+                "Vitest",
+                "GitHub Actions",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-full border border-ink/20 bg-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold text-ink/80"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* Action Links */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t-2 border-dashed border-ink/15 pt-4">
+              <a
+                href="https://bhagwat018.github.io/VoxSub/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-accent px-4 py-1.5 font-mono text-[11px] font-bold text-ink shadow-brutal-sm transition hover:bg-ink hover:text-paper"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span>Live Demo</span>
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+
+              <a
+                href="https://github.com/Bhagwat018/VoxSub"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-4 py-1.5 font-mono text-[11px] font-bold text-ink shadow-brutal-sm transition hover:bg-ink hover:text-paper"
+              >
+                <Github className="h-3.5 w-3.5" />
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+            </div>
+          </article>
+        </Reveal>
+      </div>
+
+      {/* 3. Featured Civic Tech & AI Project — JalProof Indore */}
       <div className="mt-16">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t-2 border-dashed border-ink/20 pt-12">
